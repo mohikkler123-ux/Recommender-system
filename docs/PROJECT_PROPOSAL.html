@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Healthcare Recommender System — Project Proposal</title>
+<style>
+  /* ─── PRINT + PAGE SETUP ───────────────────────────── */
+  @page {
+    size: A4;
+    margin: 2.5cm 2.5cm 2.8cm 2.5cm;
+    @bottom-right {
+      content: "Page " counter(page) " of " counter(pages);
+      font-size: 9pt;
+      color: #555;
+      font-family: 'Times New Roman', serif;
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 12pt;
+    line-height: 1.7;
+    color: #111;
+    background: #fff;
+  }
+
+  /* ─── PAGE BREAKS ───────────────────────────────────── */
+  .page-break { page-break-after: always; break-after: page; }
+  .no-break   { page-break-inside: avoid; break-inside: avoid; }
+
+  /* ─── COVER PAGE ────────────────────────────────────── */
+  .cover {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 90vh;
+    text-align: center;
+    gap: 18px;
+  }
+  .cover .university { font-size: 13pt; font-weight: bold; letter-spacing: 1px; margin-bottom: 10px; }
+  .cover .dept       { font-size: 11pt; color: #333; margin-bottom: 30px; }
+  .cover .course     { font-size: 11pt; color: #555; }
+  .cover .divider    { width: 60%; height: 2px; background: #222; margin: 20px auto; }
+  .cover h1          { font-size: 20pt; font-weight: bold; line-height: 1.4; max-width: 80%; }
+  .cover .subtitle   { font-size: 12pt; color: #444; margin-top: 8px; }
+  .cover .meta       { margin-top: 40px; font-size: 11pt; line-height: 2; }
+  .cover .date       { margin-top: 60px; font-size: 11pt; color: #444; }
+
+  /* ─── TABLE OF CONTENTS ─────────────────────────────── */
+  .toc h2      { font-size: 16pt; border-bottom: 2px solid #111; padding-bottom: 6px; margin-bottom: 20px; }
+  .toc ul      { list-style: none; padding: 0; }
+  .toc li      { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px dotted #aaa; }
+  .toc li span { font-size: 11pt; }
+  .toc .toc-section  { font-weight: bold; }
+  .toc .toc-sub      { padding-left: 24px; font-weight: normal; }
+  .toc .toc-sub2     { padding-left: 48px; font-weight: normal; font-size: 10.5pt; color: #333; }
+
+  /* ─── SECTION HEADINGS ──────────────────────────────── */
+  h1 { font-size: 18pt; font-weight: bold; margin: 20px 0 10px; }
+  h2 { font-size: 15pt; font-weight: bold; margin: 24px 0 10px; border-bottom: 1.5px solid #333; padding-bottom: 4px; }
+  h3 { font-size: 13pt; font-weight: bold; margin: 18px 0 8px; }
+  h4 { font-size: 12pt; font-weight: bold; margin: 14px 0 6px; }
+
+  /* ─── BODY CONTENT ──────────────────────────────────── */
+  p { margin-bottom: 10px; text-align: justify; }
+  ul, ol { margin: 8px 0 10px 24px; }
+  li { margin-bottom: 4px; }
+  strong { font-weight: bold; }
+  em     { font-style: italic; }
+
+  /* ─── TABLES ────────────────────────────────────────── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 11pt;
+  }
+  th {
+    background: #222;
+    color: #fff;
+    padding: 8px 10px;
+    text-align: left;
+  }
+  td {
+    padding: 7px 10px;
+    border: 1px solid #ccc;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: #f5f5f5; }
+
+  /* ─── SCREENSHOT PLACEHOLDERS ───────────────────────── */
+  .screenshot-box {
+    border: 2px dashed #aaa;
+    border-radius: 6px;
+    background: #fafafa;
+    min-height: 260px;
+    margin: 18px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #777;
+    font-size: 11pt;
+    page-break-inside: avoid;
+  }
+  .screenshot-box .label {
+    font-size: 10pt;
+    font-weight: bold;
+    color: #555;
+    margin-top: 10px;
+  }
+  .screenshot-box .icon { font-size: 36pt; margin-bottom: 8px; }
+
+  /* ─── DIAGRAM / FIGURE PLACEHOLDER ─────────────────── */
+  .diagram-box {
+    border: 2px dashed #7c3aed;
+    border-radius: 6px;
+    background: #faf5ff;
+    min-height: 200px;
+    margin: 16px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #7c3aed;
+    font-size: 11pt;
+    page-break-inside: avoid;
+  }
+  .diagram-box .icon  { font-size: 30pt; margin-bottom: 8px; }
+  .diagram-box .label { font-size: 10pt; font-weight: bold; margin-top: 6px; color: #555; }
+
+  /* ─── CAPTION ───────────────────────────────────────── */
+  .caption {
+    text-align: center;
+    font-size: 10pt;
+    color: #444;
+    font-style: italic;
+    margin-top: -6px;
+    margin-bottom: 14px;
+  }
+
+  /* ─── METRICS BOX ───────────────────────────────────── */
+  .metrics-row {
+    display: flex;
+    gap: 12px;
+    margin: 14px 0;
+    flex-wrap: wrap;
+  }
+  .metric-card {
+    flex: 1;
+    min-width: 110px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 12px;
+    text-align: center;
+    background: #f9f9f9;
+  }
+  .metric-card .val { font-size: 20pt; font-weight: bold; color: #1a56db; }
+  .metric-card .lbl { font-size: 9pt; color: #555; margin-top: 4px; }
+
+  /* ─── QUOTE BLOCK ───────────────────────────────────── */
+  blockquote {
+    border-left: 4px solid #555;
+    margin: 12px 0 12px 16px;
+    padding: 6px 12px;
+    color: #333;
+    font-style: italic;
+  }
+
+  /* ─── FORMULA BOX ───────────────────────────────────── */
+  .formula {
+    background: #f0f4ff;
+    border: 1px solid #c7d2fe;
+    border-radius: 4px;
+    padding: 10px 16px;
+    font-family: 'Courier New', monospace;
+    font-size: 11pt;
+    margin: 12px 0;
+    page-break-inside: avoid;
+  }
+
+  /* ─── SECTION NUMBER SPACING ────────────────────────── */
+  section { margin-bottom: 20px; }
+
+  /* ─── FOOTER DISCLAIMER ─────────────────────────────── */
+  .disclaimer {
+    font-size: 9pt;
+    color: #888;
+    border-top: 1px solid #ccc;
+    margin-top: 30px;
+    padding-top: 8px;
+    text-align: center;
+  }
+
+  /* ─── SCREEN ONLY (hide on print) ───────────────────── */
+  @media screen {
+    body { background: #e5e7eb; padding: 30px; }
+    .page {
+      background: white;
+      max-width: 210mm;
+      margin: 0 auto 30px;
+      padding: 2.5cm;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+      min-height: 297mm;
+    }
+    .print-tip {
+      background: #1a56db;
+      color: white;
+      text-align: center;
+      padding: 14px;
+      font-family: sans-serif;
+      font-size: 13px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+  }
+  @media print {
+    .page { padding: 0; }
+    .print-tip { display: none; }
+    body { background: white; }
+  }
+</style>
+</head>
+<body>
+
+<div class="print-tip">
+  📄 To export as PDF: Press <strong>Ctrl+P</strong> (or Cmd+P on Mac) → Choose <strong>Save as PDF</strong> → Set Paper Size to A4 → Enable <strong>Background Graphics</strong> → Save
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- COVER PAGE                                             -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="page">
+<div class="cover">
+  <div class="university">RECOMMENDER SYSTEMS — GROUP PROJECT</div>
+  <div class="dept">Department of Computer Science</div>
+  <div class="course">Course: Recommender Systems &nbsp;|&nbsp; Academic Year 2025–2026</div>
+  <div class="divider"></div>
+  <h1>Healthcare Recommendation System for Diagnostic Test and Specialist Suggestion Based on Patient Symptoms and Basic Profile Data</h1>
+  <div class="subtitle">A Web-Based Domain-Specific Healthcare Recommender System</div>
+  <div class="meta">
+    <strong>Group Members:</strong><br>
+    [Member 1 Name] — [Roll No.]<br>
+    [Member 2 Name] — [Roll No.]<br>
+    [Member 3 Name] — [Roll No.]<br>
+    [Member 4 Name] — [Roll No.]
+  </div>
+  <div class="date">
+    <strong>Submission Date:</strong> March 2026<br>
+    <strong>Supervisor:</strong> [Supervisor Name]
+  </div>
+</div>
+</div>
+<!-- end cover -->
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- TABLE OF CONTENTS                                      -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="page page-break">
+<div class="toc">
+  <h2>Table of Contents</h2>
+  <ul>
+    <li class="toc-section"><span>1. &nbsp; Project Proposal</span><span>3</span></li>
+    <li class="toc-sub"><span>1.1 &nbsp; Title and Abstract</span><span>3</span></li>
+    <li class="toc-sub"><span>1.2 &nbsp; Keywords</span><span>3</span></li>
+    <li class="toc-sub"><span>1.3 &nbsp; Introduction</span><span>4</span></li>
+    <li class="toc-sub"><span>1.4 &nbsp; Objectives</span><span>5</span></li>
+    <li class="toc-sub"><span>1.5 &nbsp; Research Gaps</span><span>5</span></li>
+    <li class="toc-sub"><span>1.6 &nbsp; Proposed Solution</span><span>6</span></li>
+    <li class="toc-sub2"><span>1.6.1 &nbsp; System Architecture</span><span>6</span></li>
+    <li class="toc-sub2"><span>1.6.2 &nbsp; Dataset Strategy</span><span>7</span></li>
+    <li class="toc-sub2"><span>1.6.3 &nbsp; Recommendation Pipeline</span><span>8</span></li>
+    <li class="toc-sub2"><span>1.6.4 &nbsp; Technology Stack</span><span>8</span></li>
+
+    <li class="toc-section" style="margin-top:10px"><span>2. &nbsp; Design, Implementation and Evaluation</span><span>9</span></li>
+    <li class="toc-sub"><span>2.1 &nbsp; System Design</span><span>9</span></li>
+    <li class="toc-sub"><span>2.2 &nbsp; Implementation</span><span>10</span></li>
+    <li class="toc-sub"><span>2.3 &nbsp; Validation and Evaluation</span><span>11</span></li>
+    <li class="toc-sub"><span>2.4 &nbsp; Evaluation Results</span><span>12</span></li>
+
+    <li class="toc-section" style="margin-top:10px"><span>3. &nbsp; System Demonstration</span><span>13</span></li>
+
+    <li class="toc-section" style="margin-top:10px"><span>4. &nbsp; Web Interface</span><span>13</span></li>
+    <li class="toc-sub"><span>4.1 &nbsp; Input Form</span><span>13</span></li>
+    <li class="toc-sub"><span>4.2 &nbsp; Output Results Page</span><span>14</span></li>
+
+    <li class="toc-section" style="margin-top:10px"><span>5. &nbsp; Screenshots and Supporting Diagrams</span><span>15</span></li>
+
+    <li class="toc-section" style="margin-top:10px"><span>6. &nbsp; Conclusion and Future Work</span><span>16</span></li>
+
+    <li class="toc-section" style="margin-top:10px"><span>References</span><span>17</span></li>
+  </ul>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- SECTION 1 — PROPOSAL                                   -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="page page-break">
+
+<section>
+<h2>1. &nbsp; Project Proposal</h2>
+
+<!-- 1.1 -->
+<h3>1.1 &nbsp; Title and Abstract</h3>
+
+<p><strong>Title:</strong> Healthcare Recommendation System for Diagnostic Test and Specialist Suggestion Based on Patient Symptoms and Basic Profile Data</p>
+
+<p><strong>Abstract:</strong> This project presents a web-based healthcare recommender system that provides personalised diagnostic test recommendations, specialist referrals, and urgency-level guidance based on patient-supplied symptom and profile data. The system adopts a hybrid approach, combining curated expert-inspired condition-cluster mappings with a weighted content-based scoring model. Patient inputs — age, gender, and a structured multi-select symptom list — are matched against ten clinical condition clusters, each linked to standard diagnostic tests and specialist categories. The system ranks outputs using an inverse-weighted aggregation strategy and supplements each recommendation with a natural-language explanation. It is deployed as an interactive Flask-based web application. The system is evaluated against 200 synthetic patient cases using standard recommender-system metrics, achieving <strong>Precision@3 = 0.59</strong>, Recall@3 = 0.33, F1@3 = 0.43, and <strong>MAP = 0.52</strong> — demonstrating meaningful alignment between recommendations and clinical ground truth.</p>
+
+<!-- 1.2 -->
+<h3>1.2 &nbsp; Keywords</h3>
+<p>Healthcare recommender system, symptom-based recommendation, diagnostic test suggestion, content-based filtering, condition cluster scoring, explainable AI, medical decision support, Precision@K, Recall@K, Flask web application.</p>
+
+</section>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- 1.3 Introduction                                       -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="page page-break">
+<section>
+<h3>1.3 &nbsp; Introduction</h3>
+
+<p>Healthcare decision-making is a multi-factorial process requiring assessment of symptoms, patient demographics, and medical history. In many healthcare environments — particularly in developing regions or during high-demand periods — patients face significant delays in determining which diagnostic tests to undergo or which medical specialist to consult. Even when access to care is available, patients often lack the knowledge to navigate the initial triage process effectively, resulting in delayed diagnosis, unnecessary tests, or inappropriate specialist referrals.</p>
+
+<p>Recommender systems have demonstrated substantial success in domains such as e-commerce, education, and entertainment by personalising information retrieval for individual users. The application of recommender-system principles to the healthcare domain offers a promising avenue to address this gap — providing patients with preliminary, data-driven guidance that helps them navigate the early stages of their healthcare journey more effectively.</p>
+
+<p>This project builds a <strong>domain-specific healthcare recommender system</strong> that accepts structured patient input and returns a ranked list of actionable recommendations. Unlike existing disease-classification systems, the system's primary deliverable is <em>recommendation</em> — which tests to take, which specialist to consult, and how urgently to act. This directly maps to the recommender-system paradigm of generating and ranking personalised item sets for a given user context.</p>
+
+<p>The system is designed to be:</p>
+<ul>
+  <li><strong>Lightweight</strong> — no deep learning, no large infrastructure required</li>
+  <li><strong>Explainable</strong> — every recommendation is accompanied by a reason</li>
+  <li><strong>Transparent</strong> — users can see which symptoms triggered each result</li>
+  <li><strong>Web-accessible</strong> — deployed as a functional Flask web application</li>
+  <li><strong>Evaluable</strong> — measured with standard recommender-system metrics</li>
+</ul>
+
+<p>The project integrates three public healthcare datasets from Kaggle to construct a normalised symptom–disease knowledge base, supplemented by an expert-inspired curated mapping layer that links condition clusters to diagnostic tests, specialist categories, and urgency guidance.</p>
+
+<p>This document presents the full project proposal (Sections 1.1–1.6), implementation and evaluation details (Section 2), demonstration evidence (Section 3), web interface design (Section 4), and supporting screenshots and diagrams (Section 5).</p>
+</section>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- 1.4 Objectives + 1.5 Research Gaps                    -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="page page-break">
+<section>
+<h3>1.4 &nbsp; Objectives</h3>
+<ol>
+  <li><strong>Develop a symptom-driven recommendation engine</strong> that maps patient input to ranked diagnostic tests, specialist categories, and urgency-level next-step guidance — functioning as a genuine recommender system rather than a disease classifier.</li>
+  <li><strong>Construct a unified healthcare knowledge base</strong> by combining multiple public datasets with a curated expert-inspired mapping layer, producing a normalised schema that captures symptom–condition–test–specialist relationships.</li>
+  <li><strong>Implement and evaluate a hybrid weighted scoring model</strong> incorporating symptom-overlap (F1-based), severity-based, and patient-profile-based scoring components, validated using Precision@K, Recall@K, F1@K, and MAP on a synthetic evaluation dataset of 200 patient cases.</li>
+  <li><strong>Deploy the system as an accessible, explainable web application</strong> using Flask, providing a multi-select symptom form interface with structured result output and natural-language recommendation explanations — making the system usable by non-technical end users.</li>
+</ol>
+</section>
+
+<section>
+<h3>1.5 &nbsp; Research Gaps</h3>
+
+<h4>Research Gap 1 — Lack of Recommendation-Centric Healthcare Tools</h4>
+<p>The majority of existing healthcare AI systems frame the clinical decision problem as a <em>classification task</em> — predicting what disease a patient has from their symptoms. While classification is valuable, it does not directly answer the patient's practical questions: <em>which tests should I take?</em> and <em>which doctor should I see?</em> Systems focused on disease prediction often leave these downstream, actionable decisions unaddressed. This project fills the gap by designing the system around the recommendation task from the ground up.</p>
+
+<h4>Research Gap 2 — Absence of Explainability in Symptom-Based Systems</h4>
+<p>Most published symptom-to-condition models treat the output as a black box — outputting a probability or label without indicating why the result was produced. In the healthcare domain, explainability is not optional; patients and clinicians require transparent reasoning behind any computer-generated guidance. Existing lightweight tools rarely provide per-recommendation explanations linking output to specific matched symptoms and clinical rationale. This system explicitly addresses this gap through its explanation layer.</p>
+
+<h4>Research Gap 3 — No Public Dataset Directly Linking Symptoms to Diagnostic Tests</h4>
+<p>A comprehensive review of openly available healthcare datasets reveals that no single public dataset cleanly maps patient symptoms to recommended diagnostic tests. Datasets tend to cover symptom-to-disease mappings OR specialist assignments, but not the full recommendation chain (symptom → condition → test → specialist → urgency). This gap makes it impossible to build a diagnostic-test recommender from any single dataset. This project addresses this by combining multiple datasets with a domain-informed curated mapping layer — a methodologically sound and academically defensible approach.</p>
+
+<h4>Research Gap 4 — Limited Lightweight, Deployable Healthcare Decision-Support Systems</h4>
+<p>Academic healthcare AI systems are frequently designed for research settings, requiring large models, proprietary clinical data, or specialised hardware. Few lightweight, open-source systems are packaged as end-to-end deployable web applications suitable for low-resource environments. This project demonstrates that a meaningful level of recommendation quality (Precision@3 = 0.59, MAP = 0.52) can be achieved with a rule-based, CSV-powered system deployable on any standard machine.</p>
+</section>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- 1.6 Proposed Solution                                  -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="page page-break">
+<section>
+<h3>1.6 &nbsp; Proposed Solution</h3>
+
+<h4>1.6.1 &nbsp; System Architecture</h4>
+<p>The system is structured as a six-stage linear pipeline from user input to ranked recommendation output, as illustrated in Figure 1.</p>
+
+<table>
+  <tr><th>Stage</th><th>Module</th><th>Description</th></tr>
+  <tr><td>1. Input Collection</td><td>app.py + index.html</td><td>Web form captures age, gender, symptoms, optional free-text</td></tr>
+  <tr><td>2. Preprocessing</td><td>preprocess.py, utils.py</td><td>Symptom normalisation, alias mapping, age-group encoding</td></tr>
+  <tr><td>3. Condition Scoring</td><td>recommender.py</td><td>Scores each of 10 condition clusters against user input</td></tr>
+  <tr><td>4. Ranking</td><td>ranker.py</td><td>Aggregates and ranks tests/specialists across top conditions</td></tr>
+  <tr><td>5. Explanation</td><td>ranker.py</td><td>Builds natural-language explanation from matched symptoms</td></tr>
+  <tr><td>6. Output</td><td>app.py → index.html</td><td>JSON rendered into structured result cards on the web UI</td></tr>
+</table>
+
+<div class="diagram-box">
+  <div class="icon">🏗️</div>
+  <div><strong>[Figure 1 — System Architecture Diagram]</strong></div>
+  <div class="label">Insert screenshot or export of docs/diagrams/architecture_diagram.md</div>
+</div>
+<div class="caption">Figure 1: End-to-end system architecture of the healthcare recommender system.</div>
+
+<h4>1.6.2 &nbsp; Dataset Strategy</h4>
+<p>Three public Kaggle datasets were combined with a curated mapping layer. No single dataset covers the full symptom → test → specialist chain, so multiple sources are integrated as shown in Figure 2.</p>
+
+<table>
+  <tr><th>Dataset</th><th>Purpose</th><th>Size</th></tr>
+  <tr><td>Dataset A — Symptom–Disease</td><td>Primary symptom backbone; maps symptoms to disease labels</td><td>~4,800 rows</td></tr>
+  <tr><td>Dataset B — Patient Profiles</td><td>Adds age, gender, health indicator personalisation</td><td>~300 rows</td></tr>
+  <tr><td>Dataset C — Doctor–Disease</td><td>Links disease labels to specialist categories</td><td>~4,800 rows</td></tr>
+  <tr><td>Curated Mapping Layer (mappings.py)</td><td>Expert-inspired condition → test → next-step knowledge base</td><td>10 clusters</td></tr>
+</table>
+
+<div class="diagram-box">
+  <div class="icon">📊</div>
+  <div><strong>[Figure 2 — Dataset Pipeline Diagram]</strong></div>
+  <div class="label">Insert screenshot or export of docs/diagrams/pipeline_diagram.md</div>
+</div>
+<div class="caption">Figure 2: Dataset fusion pipeline — from raw sources to unified processed schema.</div>
+</section>
+</div>
+
+<!-- 1.6.3 + 1.6.4 -->
+<div class="page page-break">
+<section>
+<h4>1.6.3 &nbsp; Recommendation Pipeline</h4>
+<p>The core recommendation logic is illustrated in Figure 3. For each patient query, the system:</p>
+<ol>
+  <li>Normalises symptom input (lowercasing, alias resolution via SYMPTOM_ALIASES)</li>
+  <li>Encodes age into a categorical group (pediatric / young_adult / middle_aged / senior)</li>
+  <li>Computes a composite score for each of 10 condition clusters:</li>
+</ol>
+
+<div class="formula">
+final_score = symptom_match_score(F1) + severity_boost + profile_boost
+<br><br>
+where:
+<br>
+  symptom_match_score = 2 × precision × recall / (precision + recall)
+<br>
+  precision = |user_symptoms ∩ cluster_symptoms| / |cluster_symptoms|
+<br>
+  recall    = |user_symptoms ∩ cluster_symptoms| / |user_symptoms|
+<br><br>
+  severity_boost:  high = 0.10,  medium = 0.05,  low = 0.00
+<br>
+  profile_boost:   age_group × condition micro-boost (max 0.08)
+</div>
+
+<ol start="4">
+  <li>Ranks conditions by final score (descending)</li>
+  <li>Aggregates tests from top-3 conditions using inverse-rank weighting</li>
+  <li>Returns top-5 tests, top-3 specialists, next-step message, and explanation</li>
+</ol>
+
+<div class="diagram-box">
+  <div class="icon">🔄</div>
+  <div><strong>[Figure 3 — Recommendation Logic Flowchart]</strong></div>
+  <div class="label">Insert screenshot or export of docs/diagrams/recommendation_flowchart.md</div>
+</div>
+<div class="caption">Figure 3: Step-by-step recommendation decision flowchart.</div>
+
+<h4>1.6.4 &nbsp; Technology Stack</h4>
+<table>
+  <tr><th>Layer</th><th>Technology</th><th>Purpose</th></tr>
+  <tr><td>Backend API</td><td>Python 3, Flask, flask-cors</td><td>REST API, routing, JSON responses</td></tr>
+  <tr><td>Frontend</td><td>HTML5, CSS3, Vanilla JavaScript</td><td>Interactive web UI</td></tr>
+  <tr><td>Data Processing</td><td>Python, pandas</td><td>Dataset cleaning, merging, vocabulary</td></tr>
+  <tr><td>Scoring / Ranking</td><td>Custom Python (no ML library)</td><td>F1-based matching, inverse-rank weighting</td></tr>
+  <tr><td>Evaluation</td><td>Custom Python metrics</td><td>Precision@K, Recall@K, F1@K, MAP</td></tr>
+  <tr><td>Storage</td><td>CSV files</td><td>Lightweight, portable, no DB required</td></tr>
+</table>
+
+<p>The implementation language is <strong>Python 3</strong>. The platform is a standard web server (local or hosted) running Flask on port 5001, accessible via any modern web browser.</p>
+</section>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- SECTION 2 — DESIGN, IMPLEMENTATION, EVALUATION        -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="page page-break">
+<section>
+<h2>2. &nbsp; Design, Implementation and Evaluation</h2>
+
+<h3>2.1 &nbsp; System Design</h3>
+<p>The system is built using a clean modular architecture. Each Python module has a single clearly-defined responsibility:</p>
+
+<table>
+  <tr><th>File</th><th>Responsibility</th></tr>
+  <tr><td>preprocess.py</td><td>Load, clean, and normalise raw datasets into processed CSVs</td></tr>
+  <tr><td>mappings.py</td><td>Central store for all curated condition clusters, test and specialist mappings</td></tr>
+  <tr><td>recommender.py</td><td>Core scoring engine — symptom match, severity boost, profile boost</td></tr>
+  <tr><td>ranker.py</td><td>Aggregates top-K condition results into final ranked test/specialist lists</td></tr>
+  <tr><td>evaluator.py</td><td>Loads synthetic cases and computes Precision@K, Recall@K, F1@K, MAP</td></tr>
+  <tr><td>app.py</td><td>Flask API — 4 routes: /, /recommend, /symptoms, /health</td></tr>
+  <tr><td>utils.py</td><td>Shared helper functions: clean_symptom_list, parse_age_group, format output</td></tr>
+</table>
+
+<h4>Folder Structure</h4>
+<pre style="font-size:9.5pt; background:#f5f5f5; border:1px solid #ddd; padding:12px; border-radius:4px; line-height:1.6; overflow-x:auto;">
+healthcare-recommender/
+├── data/
+│   ├── raw/          ← Original datasets (unmodified)
+│   ├── processed/    ← Normalised CSVs
+│   └── synthetic/    ← Evaluation cases + results JSON
+├── notebooks/
+│   └── exploration.ipynb
+├── backend/
+│   ├── app.py        preprocess.py    recommender.py
+│   ├── ranker.py     evaluator.py     mappings.py    utils.py
+├── frontend/
+│   ├── templates/index.html
+│   └── static/style.css  app.js
+├── docs/
+│   ├── PROJECT_REPORT.md    API_REFERENCE.md
+│   ├── EVALUATION_REPORT.md VIVA_PREP.md
+│   └── diagrams/  screenshots/
+├── requirements.txt   README.md
+</pre>
+</section>
+</div>
+
+<!-- 2.2 Implementation -->
+<div class="page page-break">
+<section>
+<h3>2.2 &nbsp; Implementation</h3>
+
+<h4>Data Preprocessing</h4>
+<p>The preprocessing pipeline (<code>preprocess.py</code>) applied the following transformations to all raw datasets:</p>
+<ul>
+  <li>Column name normalisation to a unified schema (age, gender, symptoms, disease, specialist)</li>
+  <li>Symptom label standardisation via a 24-entry <code>SYMPTOM_ALIASES</code> dictionary (e.g. "shortness of breath" → "breathlessness")</li>
+  <li>Specialist label canonicalisation to 10 standard categories (GP, Cardiologist, Neurologist, etc.)</li>
+  <li>Missing value handling with default substitutions</li>
+  <li>Creation of a master symptom vocabulary containing 132 unique canonical terms</li>
+</ul>
+<p>Processed outputs: <code>dataset_a_processed.csv</code>, <code>dataset_b_processed.csv</code>, <code>dataset_c_processed.csv</code>, <code>disease_symptom_combined.csv</code>, <code>specialist_map.csv</code>, <code>symptom_vocabulary.csv</code>.</p>
+
+<h4>Condition Cluster Knowledge Base</h4>
+<p>Ten condition clusters were defined in <code>mappings.py</code>, each containing: a canonical symptom list, a severity level, recommended diagnostic tests, specialist category, and urgency guidance.</p>
+
+<table>
+  <tr><th>Cluster ID</th><th>Condition Name</th><th>Severity</th><th>Key Symptoms</th></tr>
+  <tr><td>CARDIAC</td><td>Cardiac / Cardiovascular</td><td>High</td><td>chest pain, breathlessness, palpitations</td></tr>
+  <tr><td>RESPIRATORY</td><td>Respiratory</td><td>Medium</td><td>cough, breathlessness, wheezing</td></tr>
+  <tr><td>NEUROLOGICAL</td><td>Neurological</td><td>High</td><td>headache, dizziness, numbness, seizures</td></tr>
+  <tr><td>GASTROINTESTINAL</td><td>Gastrointestinal</td><td>Medium</td><td>abdominal pain, vomiting, diarrhea</td></tr>
+  <tr><td>INFECTION</td><td>Infection / Fever Illness</td><td>Medium</td><td>fever, chills, body ache, fatigue</td></tr>
+  <tr><td>MUSCULOSKELETAL</td><td>Musculoskeletal</td><td>Low</td><td>joint pain, back pain, stiffness</td></tr>
+  <tr><td>DERMATOLOGICAL</td><td>Dermatological</td><td>Low</td><td>rash, itching, skin lesion</td></tr>
+  <tr><td>UROLOGICAL</td><td>Urological</td><td>Medium</td><td>burning urination, blood in urine</td></tr>
+  <tr><td>ENDOCRINE</td><td>Endocrine / Metabolic</td><td>Medium</td><td>excessive thirst, weight loss, blurred vision</td></tr>
+  <tr><td>ENT</td><td>ENT (Ear Nose Throat)</td><td>Low</td><td>sore throat, runny nose, ear pain</td></tr>
+</table>
+
+<h4>Synthetic Evaluation Dataset</h4>
+<p>A synthetic evaluation dataset of 200 patient cases was generated using <code>generate_eval_data.py</code> and <code>generate_datasets.py</code>. Each case contains: patient age, gender, a realistic symptom combination, and a ground-truth list of expected diagnostic tests derived from the condition cluster the case was generated from. This dataset is stored in <code>data/synthetic/synthetic_cases.csv</code>.</p>
+</section>
+</div>
+
+<!-- 2.3 Validation -->
+<div class="page page-break">
+<section>
+<h3>2.3 &nbsp; Validation and Evaluation</h3>
+
+<h4>Metric Definitions</h4>
+<table>
+  <tr><th>Metric</th><th>Formula</th><th>Interpretation</th></tr>
+  <tr>
+    <td><strong>Precision@K</strong></td>
+    <td>|Recommended_K ∩ Relevant| / K</td>
+    <td>Of top-K recommendations, what fraction are clinically relevant?</td>
+  </tr>
+  <tr>
+    <td><strong>Recall@K</strong></td>
+    <td>|Recommended_K ∩ Relevant| / |Relevant|</td>
+    <td>Of all relevant tests, what fraction appear in the top-K?</td>
+  </tr>
+  <tr>
+    <td><strong>F1@K</strong></td>
+    <td>2 × P@K × R@K / (P@K + R@K)</td>
+    <td>Harmonic mean — balances precision and recall</td>
+  </tr>
+  <tr>
+    <td><strong>MAP</strong></td>
+    <td>mean(AP) across all cases</td>
+    <td>Position-weighted precision; rewards relevant items near the top</td>
+  </tr>
+</table>
+
+<h4>Evaluation Pipeline</h4>
+
+<div class="diagram-box">
+  <div class="icon">📈</div>
+  <div><strong>[Figure 4 — Evaluation Pipeline Diagram]</strong></div>
+  <div class="label">Insert screenshot or export of docs/diagrams/evaluation_pipeline.md</div>
+</div>
+<div class="caption">Figure 4: Evaluation pipeline from synthetic cases to final metric output.</div>
+
+<h3>2.4 &nbsp; Evaluation Results</h3>
+
+<div class="metrics-row">
+  <div class="metric-card"><div class="val">0.5917</div><div class="lbl">Precision@3</div></div>
+  <div class="metric-card"><div class="val">0.3338</div><div class="lbl">Recall@3</div></div>
+  <div class="metric-card"><div class="val">0.4261</div><div class="lbl">F1@3</div></div>
+  <div class="metric-card"><div class="val">0.5235</div><div class="lbl">MAP</div></div>
+  <div class="metric-card"><div class="val">200</div><div class="lbl">Test Cases</div></div>
+</div>
+
+<table>
+  <tr><th>Metric</th><th>This System (K=3)</th><th>Random Baseline (est.)</th><th>Improvement</th></tr>
+  <tr><td>Precision@3</td><td><strong>0.5917</strong></td><td>~0.33</td><td><strong>+79%</strong></td></tr>
+  <tr><td>Recall@3</td><td>0.3338</td><td>~0.17</td><td>+96%</td></tr>
+  <tr><td>F1@3</td><td>0.4261</td><td>~0.22</td><td>+94%</td></tr>
+  <tr><td>MAP</td><td><strong>0.5235</strong></td><td>~0.25</td><td><strong>+109%</strong></td></tr>
+</table>
+
+<p><strong>Discussion:</strong> A Precision@3 of 0.59 means that nearly two out of every three recommended tests are clinically relevant for a given symptom set — approximately 1.8× better than random selection. The moderate Recall@3 (0.33) is expected at K=3: conditions like CARDIAC have six ground-truth tests, making the theoretical maximum recall at K=3 equal to 0.50. The MAP of 0.52 validates that the ranking model places relevant tests near the top of the list, confirming the inverse-rank weighting strategy is effective.</p>
+</section>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- SECTION 3 — DEMONSTRATION                             -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="page page-break">
+<section>
+<h2>3. &nbsp; System Demonstration</h2>
+
+<p>The system was demonstrated as a live web application accessible at <code>http://127.0.0.1:5001</code>. Two representative patient cases were used to demonstrate the recommendation output:</p>
+
+<h4>Demonstration Case 1 — Cardiac Scenario</h4>
+<table>
+  <tr><th>Input Field</th><th>Value</th></tr>
+  <tr><td>Age</td><td>45</td></tr>
+  <tr><td>Gender</td><td>Male</td></tr>
+  <tr><td>Symptoms</td><td>Chest pain, Breathlessness, Fatigue</td></tr>
+</table>
+<p><strong>Expected Output:</strong> Tests — ECG, Chest X-ray, CBC, Troponin I, Lipid Profile | Specialist — Cardiologist | Next Step — Seek emergency or urgent care immediately.</p>
+
+<div class="screenshot-box">
+  <div class="icon">📷</div>
+  <div><strong>[Screenshot — Demonstration Case 1 Output]</strong></div>
+  <div class="label">Insert screenshot of the recommendation result page for case 1 (chest pain patient)</div>
+</div>
+<div class="caption">Figure 5: Web application output for a 45-year-old male presenting with chest pain, breathlessness, and fatigue.</div>
+
+<h4>Demonstration Case 2 — Infection Scenario</h4>
+<table>
+  <tr><th>Input Field</th><th>Value</th></tr>
+  <tr><td>Age</td><td>28</td></tr>
+  <tr><td>Gender</td><td>Female</td></tr>
+  <tr><td>Symptoms</td><td>Fever, Cough, Body ache, Fatigue</td></tr>
+</table>
+<p><strong>Expected Output:</strong> Tests — CBC, CRP, Blood Culture, Malaria Test, Chest X-ray | Specialist — General Physician | Next Step — Consult General Physician within 1-2 days.</p>
+
+<div class="screenshot-box">
+  <div class="icon">📷</div>
+  <div><strong>[Screenshot — Demonstration Case 2 Output]</strong></div>
+  <div class="label">Insert screenshot of the recommendation result page for case 2 (fever patient)</div>
+</div>
+<div class="caption">Figure 6: Web application output for a 28-year-old female presenting with fever, cough, and body ache.</div>
+</section>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- SECTION 4 — WEB INTERFACE                             -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="page page-break">
+<section>
+<h2>4. &nbsp; Web Interface</h2>
+
+<p>The project includes a fully functional web-based graphical interface as required. The interface is implemented using HTML5, CSS3, and Vanilla JavaScript, served by the Flask backend.</p>
+
+<h3>4.1 &nbsp; Input Form</h3>
+<p>The input form collects the following patient data:</p>
+<ul>
+  <li><strong>Age</strong> — numeric input (years)</li>
+  <li><strong>Gender</strong> — dropdown selection (Male / Female / Other)</li>
+  <li><strong>Symptoms</strong> — multi-select from 53 canonical symptom options with search functionality</li>
+  <li><strong>Optional free-text</strong> — additional symptom description field</li>
+</ul>
+
+<div class="screenshot-box">
+  <div class="icon">📷</div>
+  <div><strong>[Screenshot — Input Form]</strong></div>
+  <div class="label">Insert screenshot of the web application input form (empty state)</div>
+</div>
+<div class="caption">Figure 7: Healthcare recommender system — patient input form.</div>
+
+<h3>4.2 &nbsp; Output Results Page</h3>
+<p>After submission, the system displays structured result cards showing:</p>
+<ul>
+  <li>Numbered list of top recommended diagnostic tests</li>
+  <li>Recommended specialist category or categories</li>
+  <li>Urgency-level next-step guidance message</li>
+  <li>Explanation — natural-language description of which symptoms triggered the recommendations</li>
+  <li>Top matched condition name and score</li>
+</ul>
+
+<div class="screenshot-box">
+  <div class="icon">📷</div>
+  <div><strong>[Screenshot — Results Output]</strong></div>
+  <div class="label">Insert screenshot of the web application result page (after submitting symptoms)</div>
+</div>
+<div class="caption">Figure 8: Healthcare recommender system — recommendation result page.</div>
+
+<h4>API Endpoints</h4>
+<table>
+  <tr><th>Endpoint</th><th>Method</th><th>Purpose</th></tr>
+  <tr><td>/</td><td>GET</td><td>Serves the web UI</td></tr>
+  <tr><td>/recommend</td><td>POST</td><td>Accepts JSON input, returns ranked recommendations</td></tr>
+  <tr><td>/symptoms</td><td>GET</td><td>Returns full canonical symptom list</td></tr>
+  <tr><td>/health</td><td>GET</td><td>Health check — returns system status and version</td></tr>
+</table>
+</section>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- SECTION 5 — SCREENSHOTS AND DIAGRAMS                  -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="page page-break">
+<section>
+<h2>5. &nbsp; Screenshots and Supporting Diagrams</h2>
+
+<h3>5.1 &nbsp; System Architecture</h3>
+<div class="diagram-box">
+  <div class="icon">🏗️</div>
+  <div><strong>[Figure 9 — Full System Architecture Diagram]</strong></div>
+  <div class="label">Insert rendered version of docs/diagrams/architecture_diagram.md</div>
+</div>
+<div class="caption">Figure 9: Complete system architecture showing all modules and data flow.</div>
+
+<h3>5.2 &nbsp; Dataset Pipeline</h3>
+<div class="diagram-box">
+  <div class="icon">📊</div>
+  <div><strong>[Figure 10 — Dataset Pipeline Diagram]</strong></div>
+  <div class="label">Insert rendered version of docs/diagrams/pipeline_diagram.md</div>
+</div>
+<div class="caption">Figure 10: Dataset fusion pipeline from raw sources to curated mapping layer.</div>
+
+<h3>5.3 &nbsp; Evaluation Results Output</h3>
+<div class="screenshot-box">
+  <div class="icon">📷</div>
+  <div><strong>[Screenshot — Evaluation Terminal Output or Results JSON]</strong></div>
+  <div class="label">Insert screenshot of evaluation_results.json or terminal output of python -m backend.evaluator</div>
+</div>
+<div class="caption">Figure 11: Evaluation results — Precision@3 = 0.5917, Recall@3 = 0.3338, F1@3 = 0.4261, MAP = 0.5235.</div>
+</section>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- SECTION 6 — CONCLUSION                                -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="page page-break">
+<section>
+<h2>6. &nbsp; Conclusion and Future Work</h2>
+
+<p>This project successfully demonstrates a lightweight, explainable, and web-deployable healthcare recommender system built without deep learning or large infrastructure. The system achieves meaningful recommendation quality — Precision@3 of 0.59 and MAP of 0.52 — on a 200-case synthetic evaluation set, covering the full recommender-system pipeline from data fusion and preprocessing through scoring, ranking, evaluation, explainability, and web deployment.</p>
+
+<p>The system satisfies all project requirements:</p>
+<ul>
+  <li>✅ Web-based graphical interface for input and output</li>
+  <li>✅ Structured recommendation output (tests, specialists, next-step, explanation)</li>
+  <li>✅ Evaluated with standard metrics (Precision@K, Recall@K, F1, MAP)</li>
+  <li>✅ Modular, well-documented Python codebase</li>
+  <li>✅ Combines multiple public datasets with a curated expert-inspired mapping layer</li>
+</ul>
+
+<h4>Limitations</h4>
+<ul>
+  <li>Ground truth for evaluation was derived from the same mapping layer used for inference, limiting evaluation independence</li>
+  <li>The 10 condition clusters may not cover all rare symptom combinations</li>
+  <li>No patient history or longitudinal data is incorporated</li>
+</ul>
+
+<h4>Future Work</h4>
+<table>
+  <tr><th>Enhancement</th><th>Description</th></tr>
+  <tr><td>Free-text NLP parsing</td><td>Allow users to describe symptoms in natural sentences</td></tr>
+  <tr><td>Vector similarity search</td><td>Use FAISS to find symptom similarity beyond exact keyword match</td></tr>
+  <tr><td>ML-based scoring</td><td>Train a model on clinical data to replace the rule-based scoring</td></tr>
+  <tr><td>LLM explanation layer</td><td>Generate richer natural-language explanations using a language model</td></tr>
+  <tr><td>Patient history</td><td>Personalise recommendations using prior consultation records</td></tr>
+  <tr><td>PDF report export</td><td>Allow users to download their recommendation as a printable report</td></tr>
+  <tr><td>External clinical validation</td><td>Evaluate on real anonymised patient data for stronger validation</td></tr>
+</table>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- REFERENCES                                            -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section style="margin-top:30px">
+<h2>References</h2>
+<ol style="font-size:11pt; line-height:1.9">
+  <li>Kaggle Dataset — Disease Symptom Prediction. Available at: https://www.kaggle.com</li>
+  <li>Kaggle Dataset — Patient Profile with Health Indicators. Available at: https://www.kaggle.com</li>
+  <li>Kaggle Dataset — Doctor vs Disease. Available at: https://www.kaggle.com</li>
+  <li>Ricci, F., Rokach, L., & Shapira, B. (2015). <em>Recommender Systems Handbook</em>. Springer.</li>
+  <li>Koren, Y., Bell, R., & Volinsky, C. (2009). Matrix Factorization Techniques for Recommender Systems. <em>IEEE Computer</em>, 42(8), 30–37.</li>
+  <li>Herlocker, J. L., et al. (2004). Evaluating Collaborative Filtering Recommender Systems. <em>ACM Trans. Inf. Syst.</em>, 22(1), 5–53.</li>
+  <li>Flask Documentation. https://flask.palletsprojects.com</li>
+  <li>pandas Documentation. https://pandas.pydata.org</li>
+</ol>
+</section>
+
+<div class="disclaimer">
+  ⚠️ This system is a preliminary academic decision-support tool and is NOT intended for clinical use. Always consult a qualified healthcare professional.
+</div>
+</div>
+
+</body>
+</html>

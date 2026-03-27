@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthRec | Diagnostic & Specialist Recommender</title>
+    <!-- Use basic Google Fonts and FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Select2 for modern multi-select -->
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-content">
+            <div class="logo">
+                <i class="fa-solid fa-heart-pulse"></i>
+                <span>HealthRec</span>
+            </div>
+            <div class="nav-links">
+                <a href="#" class="active">Symptom Checker</a>
+                <a href="#">About</a>
+                <a href="#">Evaluation</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="container">
+        
+        <!-- HEADER SECTION -->
+        <header class="hero-section">
+            <h1>Intelligent Healthcare Recommender</h1>
+            <p>Enter your symptoms and basic profile to receive AI-curated recommendations for diagnostic tests, specialists, and next steps.</p>
+            <div class="disclaimer">
+                <i class="fa-solid fa-circle-info"></i>
+                <span><strong>Notice:</strong> This is a decision-support system, not a substitute for professional medical diagnosis.</span>
+            </div>
+        </header>
+
+        <div class="app-grid">
+            
+            <!-- LEFT COLUMN: INPUT FORM -->
+            <section class="input-panel card">
+                <h2><i class="fa-solid fa-clipboard-user"></i> Patient Profile</h2>
+                
+                <form id="recommenderForm">
+                    <!-- Demographics -->
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label for="age">Age</label>
+                            <input type="number" id="age" name="age" min="1" max="120" value="30" required>
+                        </div>
+                        <div class="form-group half">
+                            <label for="gender">Gender</label>
+                            <select id="gender" name="gender" required>
+                                <option value="unknown">Select...</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Symptoms Multi-Select -->
+                    <div class="form-group mt-3">
+                        <label for="symptoms">Select Symptoms <span class="required">*</span></label>
+                        <select id="symptoms" name="symptoms" class="symptom-select" multiple="multiple" style="width: 100%" required>
+                            {% for sym in symptoms %}
+                                <option value="{{ sym }}">{{ sym.title() }}</option>
+                            {% endfor %}
+                        </select>
+                        <small class="helper-text">You can search and select multiple symptoms.</small>
+                    </div>
+
+                    <!-- Optional Free Text -->
+                    <div class="form-group mt-3">
+                        <label for="free_text">Additional Details (Optional)</label>
+                        <textarea id="free_text" name="free_text" rows="2" placeholder="Describe any other symptoms or context..."></textarea>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn-primary" id="submitBtn">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Generate Recommendations
+                    </button>
+                </form>
+            </section>
+
+            <!-- RIGHT COLUMN: OUTPUT SECTION -->
+            <section class="output-panel">
+                
+                <!-- Placeholder State -->
+                <div id="emptyState" class="empty-state card">
+                    <div class="empty-icon">
+                        <i class="fa-regular fa-file-waveform"></i>
+                    </div>
+                    <h3>Waiting for input</h3>
+                    <p>Fill out the symptom form to see personalized recommendations here.</p>
+                </div>
+                
+                <!-- Loading State -->
+                <div id="loadingState" class="loading-state card hidden">
+                    <div class="spinner"></div>
+                    <p>Analyzing symptoms and generating plan...</p>
+                </div>
+
+                <!-- Results State -->
+                <div id="resultsState" class="results-state hidden">
+                    
+                    <!-- Top Summary Card -->
+                    <div class="summary-card card mb-4 highlight-card">
+                        <div class="card-header highlight-header">
+                            <h3><i class="fa-solid fa-stethoscope"></i> Primary Assessment</h3>
+                        </div>
+                        <div class="summary-content">
+                            <div class="match-score">
+                                <span class="score-label">Match Score</span>
+                                <span class="score-value" id="resScore">--</span>
+                            </div>
+                            <div class="match-details">
+                                <p><strong>Condition Focus:</strong> <span id="resCondition">--</span></p>
+                                <p class="explanation-text" id="resExplanation">--</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="recommendations-grid">
+                        <!-- Diagnostic Tests -->
+                        <div class="card tests-card">
+                            <div class="card-header">
+                                <h3><i class="fa-solid fa-vial-virus"></i> Recommended Tests</h3>
+                            </div>
+                            <ul class="result-list" id="resTests">
+                                <!-- Populated via JS -->
+                            </ul>
+                        </div>
+
+                        <!-- Specialists -->
+                        <div class="card specialists-card">
+                            <div class="card-header">
+                                <h3><i class="fa-solid fa-user-doctor"></i> Recommended Specialists</h3>
+                            </div>
+                            <ul class="result-list" id="resSpecialists">
+                                <!-- Populated via JS -->
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Next Step -->
+                    <div class="card next-step-card mt-4 alert-card">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-bell"></i> Suggested Next Step</h3>
+                        </div>
+                        <div class="next-step-content">
+                            <p id="resNextStep" class="urgent-text">--</p>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>Built as an academic recommender system project. Evaluated using Precision@K and Recall@K metrics.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,350 @@
+disease,age,gender,blood_pressure,cholesterol_level,symptoms_normalized
+influenza,19,female,Low,Normal,"difficulty breathing,fatigue,fever"
+common cold,25,female,Normal,Normal,"cough,fatigue"
+eczema,25,female,Normal,Normal,"cough,fatigue"
+asthma,25,male,Normal,Normal,"cough,difficulty breathing,fever"
+asthma,25,male,Normal,Normal,"cough,difficulty breathing,fever"
+eczema,25,female,Normal,Normal,fever
+influenza,25,female,Normal,Normal,"cough,difficulty breathing,fatigue,fever"
+influenza,25,female,Normal,Normal,"cough,difficulty breathing,fatigue,fever"
+hyperthyroidism,28,female,Normal,Normal,cough
+hyperthyroidism,28,female,Normal,Normal,cough
+asthma,28,male,High,Normal,"difficulty breathing,fever"
+allergic rhinitis,29,female,Normal,Low,"cough,fatigue"
+anxiety disorders,29,female,Normal,High,cough
+common cold,29,female,Low,Normal,
+diabetes,29,male,Low,Normal,
+gastroenteritis,29,female,Normal,Normal,cough
+pancreatitis,29,female,High,Normal,fever
+rheumatoid arthritis,29,female,High,High,"cough,difficulty breathing,fatigue"
+depression,29,male,High,Normal,"cough,difficulty breathing,fatigue,fever"
+liver cancer,29,female,Normal,Normal,"cough,difficulty breathing,fatigue,fever"
+stroke,29,female,Normal,Normal,"cough,difficulty breathing,fatigue,fever"
+urinary tract infection,29,male,High,High,"cough,fatigue,fever"
+dengue fever,30,female,Normal,Normal,"fatigue,fever"
+dengue fever,30,female,Normal,Normal,"fatigue,fever"
+eczema,30,male,High,High,"cough,fatigue"
+gastroenteritis,30,male,High,High,"cough,fatigue,fever"
+hepatitis,30,male,High,Normal,"cough,difficulty breathing,fatigue,fever"
+kidney cancer,30,male,Normal,Normal,fatigue
+migraine,30,female,Normal,Normal,fever
+migraine,30,female,Normal,Normal,"cough,fatigue"
+muscular dystrophy,30,male,High,High,fatigue
+sinusitis,30,male,Normal,Normal,"cough,fatigue"
+ulcerative colitis,30,female,Normal,Normal,"cough,fever"
+ulcerative colitis,30,female,Normal,Normal,"cough,fatigue"
+asthma,30,female,Normal,Normal,"cough,difficulty breathing,fever"
+asthma,30,female,Normal,Normal,"cough,difficulty breathing,fever"
+asthma,30,female,Normal,Normal,"cough,difficulty breathing,fatigue,fever"
+bipolar disorder,30,female,High,High,fatigue
+bronchitis,30,female,Low,Normal,"cough,difficulty breathing,fever"
+bronchitis,30,male,High,High,"cough,difficulty breathing,fatigue,fever"
+bronchitis,30,male,High,High,"cough,difficulty breathing,fatigue,fever"
+cerebral palsy,30,female,Normal,Normal,"difficulty breathing,fatigue"
+colorectal cancer,30,female,Normal,High,fatigue
+eczema,30,male,High,High,fever
+hypertensive heart disease,30,female,High,High,fatigue
+influenza,30,male,High,Normal,"cough,fatigue,fever"
+influenza,30,female,Normal,Normal,"cough,difficulty breathing,fatigue,fever"
+multiple sclerosis,30,female,High,High,fatigue
+myocardial infarction (heart...,30,female,High,High,"cough,difficulty breathing,fatigue,fever"
+urinary tract infection (uti),30,female,Normal,Normal,fever
+asthma,31,male,Normal,Low,difficulty breathing
+osteoporosis,31,male,Low,Normal,difficulty breathing
+common cold,31,male,High,High,"difficulty breathing,fatigue,fever"
+migraine,31,female,Normal,Normal,fever
+pneumonia,32,female,High,Normal,"difficulty breathing,fatigue,fever"
+allergic rhinitis,35,female,Normal,Low,fatigue
+asthma,35,female,Normal,High,"cough,difficulty breathing,fatigue"
+asthma,35,female,Normal,Normal,"cough,difficulty breathing,fatigue,fever"
+asthma,35,female,High,Normal,"cough,difficulty breathing,fatigue"
+asthma,35,female,High,Normal,"cough,difficulty breathing,fatigue"
+atherosclerosis,35,male,Normal,Normal,fatigue
+chronic obstructive pulmonary...,35,male,Normal,Normal,"cough,difficulty breathing,fatigue,fever"
+common cold,35,male,High,Normal,"cough,fatigue,fever"
+eczema,35,male,High,Normal,cough
+epilepsy,35,male,High,High,fatigue
+hypertension,35,female,High,Normal,"cough,fatigue,fever"
+hyperthyroidism,35,female,Normal,Normal,"cough,fatigue,fever"
+obsessive-compulsive disorde...,35,male,Normal,Normal,fatigue
+pneumonia,35,female,Normal,Normal,"cough,difficulty breathing,fatigue,fever"
+pneumonia,35,female,Normal,Normal,"cough,difficulty breathing,fatigue,fever"
+psoriasis,35,female,Normal,Low,fever
+psoriasis,35,female,Normal,Low,"cough,fatigue"
+rubella,35,female,High,Normal,"fatigue,fever"
+rubella,35,female,High,Normal,"fatigue,fever"
+urinary tract infection (uti),35,male,High,High,"cough,fatigue"
+asthma,35,male,Normal,Normal,"cough,difficulty breathing,fever"
+asthma,35,male,Normal,Normal,"cough,difficulty breathing,fever"
+cirrhosis,35,female,Normal,High,fatigue
+conjunctivitis (pink eye),35,female,High,High,cough
+depression,35,female,Normal,High,fatigue
+gastroenteritis,35,male,Low,High,"difficulty breathing,fatigue,fever"
+hyperthyroidism,35,male,High,High,"cough,fatigue,fever"
+hyperthyroidism,35,male,High,High,"cough,fatigue,fever"
+kidney cancer,35,male,High,High,fatigue
+liver cancer,35,female,High,High,fatigue
+liver disease,35,male,High,High,fatigue
+malaria,35,male,High,High,fever
+malaria,35,male,High,High,fever
+migraine,35,male,High,High,"cough,fatigue"
+migraine,35,male,High,High,fever
+pancreatitis,35,male,Normal,High,fatigue
+rheumatoid arthritis,35,male,Normal,Low,"cough,fatigue,fever"
+rheumatoid arthritis,35,female,Normal,Low,fatigue
+spina bifida,35,female,Normal,Normal,fatigue
+ulcerative colitis,35,male,High,High,fatigue
+ulcerative colitis,35,male,High,High,fever
+urinary tract infection,35,female,Normal,High,"fatigue,fever"
+allergic rhinitis,38,female,Low,Normal,cough
+depression,38,female,Normal,High,
+gastroenteritis,38,male,Normal,Low,
+influenza,38,male,Normal,Normal,
+kidney disease,38,female,Low,Normal,fatigue
+liver cancer,38,female,High,Normal,"cough,fever"
+liver disease,38,male,Low,Normal,"cough,difficulty breathing"
+osteoporosis,38,female,Normal,High,cough
+stroke,38,female,High,Normal,"cough,fever"
+anxiety disorders,38,male,High,High,"difficulty breathing,fatigue,fever"
+diabetes,38,male,High,Low,"difficulty breathing,fatigue,fever"
+migraine,38,male,High,High,"cough,fever"
+osteoarthritis,38,male,High,High,"cough,fatigue,fever"
+pneumonia,38,male,Normal,Normal,"cough,difficulty breathing,fatigue,fever"
+klinefelter syndrome,39,female,Normal,Normal,fatigue
+acne,40,male,Normal,Normal,fatigue
+brain tumor,40,male,Normal,Normal,fatigue
+bronchitis,40,female,Normal,Normal,"cough,difficulty breathing"
+cystic fibrosis,40,male,High,High,"difficulty breathing,fatigue"
+diabetes,40,female,High,High,fever
+glaucoma,40,male,High,Normal,fatigue
+osteoarthritis,40,male,High,Normal,fatigue
+rabies,40,female,High,Normal,"cough,fever"
+rabies,40,female,High,Normal,"cough,fever"
+asthma,40,male,Low,Normal,"fatigue,fever"
+asthma,40,female,Normal,Normal,"cough,difficulty breathing,fever"
+asthma,40,female,Normal,Normal,"cough,difficulty breathing,fever"
+asthma,40,male,High,High,"difficulty breathing,fatigue"
+asthma,40,male,Normal,High,"difficulty breathing,fatigue,fever"
+asthma,40,male,Normal,High,"difficulty breathing,fatigue,fever"
+chickenpox,40,male,Normal,High,cough
+chickenpox,40,male,Normal,High,cough
+coronary artery disease,40,female,High,High,fatigue
+"eating disorders (anorexia,...",40,female,High,High,fatigue
+fibromyalgia,40,female,High,High,fatigue
+gastroenteritis,40,male,High,High,"cough,fatigue,fever"
+hemophilia,40,female,Normal,Normal,fatigue
+hyperthyroidism,40,male,High,High,fatigue
+hypoglycemia,40,female,High,High,fatigue
+lymphoma,40,female,Normal,High,cough
+pneumonia,40,female,Normal,High,"cough,difficulty breathing,fatigue,fever"
+psoriasis,40,male,High,Normal,"cough,fatigue"
+psoriasis,40,male,High,Normal,fever
+psoriasis,40,female,Normal,High,cough
+tuberculosis,40,male,High,High,"cough,difficulty breathing,fatigue,fever"
+tuberculosis,40,male,High,High,"cough,difficulty breathing,fatigue,fever"
+anxiety disorders,42,male,Low,Normal,
+common cold,42,female,High,High,"cough,fever"
+depression,42,male,High,Normal,"difficulty breathing,fever"
+influenza,42,female,Normal,High,cough
+kidney cancer,42,female,Normal,Normal,fever
+liver cancer,42,male,Normal,Low,"difficulty breathing,fatigue,fever"
+liver disease,42,female,Normal,Normal,"difficulty breathing,fever"
+lung cancer,42,male,Normal,Low,"difficulty breathing,fatigue,fever"
+migraine,42,male,High,High,"cough,fatigue,fever"
+osteoarthritis,42,male,Normal,Low,fatigue
+stroke,42,male,Normal,Low,"fatigue,fever"
+urinary tract infection,42,female,Normal,Low,"cough,difficulty breathing,fatigue"
+diabetes,42,male,High,Normal,"cough,fatigue,fever"
+hypothyroidism,42,female,High,High,"cough,fatigue,fever"
+hypothyroidism,42,female,High,High,"cough,fatigue,fever"
+kidney disease,42,female,High,Low,"fatigue,fever"
+pneumonia,43,female,High,Normal,"cough,difficulty breathing,fatigue"
+allergic rhinitis,45,male,High,Normal,"cough,fatigue"
+autism spectrum disorder (asd),45,male,Normal,Normal,fatigue
+crohn's disease,45,male,High,Normal,"fatigue,fever"
+hepatitis,45,female,High,High,"fatigue,fever"
+hepatitis,45,female,High,High,"fatigue,fever"
+hyperglycemia,45,male,Normal,Normal,fatigue
+kidney cancer,45,male,Normal,Low,"cough,difficulty breathing,fatigue"
+kidney disease,45,male,Normal,High,"cough,fever"
+melanoma,45,male,High,Normal,"fatigue,fever"
+migraine,45,female,Low,Normal,
+ovarian cancer,45,male,Normal,Normal,fatigue
+pancreatitis,45,male,Normal,Low,"cough,difficulty breathing,fatigue"
+rheumatoid arthritis,45,male,Normal,Normal,fever
+stroke,45,male,Normal,Normal,fatigue
+turner syndrome,45,male,High,High,fatigue
+turner syndrome,45,male,High,High,fatigue
+urinary tract infection,45,female,Low,Normal,
+zika virus,45,female,High,High,"cough,fatigue"
+zika virus,45,female,High,High,"cough,fatigue"
+allergic rhinitis,45,male,High,Normal,"cough,fatigue,fever"
+anxiety disorders,45,male,High,Normal,"cough,fatigue,fever"
+asthma,45,male,Normal,Normal,"cough,difficulty breathing,fever"
+asthma,45,male,Normal,Normal,"cough,difficulty breathing,fever"
+cataracts,45,female,Normal,High,fatigue
+crohn's disease,45,female,High,High,fatigue
+crohn's disease,45,female,High,High,"cough,fatigue,fever"
+depression,45,female,High,High,fatigue
+diabetes,45,female,High,High,"fatigue,fever"
+diabetes,45,male,Normal,High,"cough,fatigue"
+hypertension,45,male,Normal,High,"fatigue,fever"
+hypothyroidism,45,female,High,High,fatigue
+liver disease,45,female,Normal,High,"cough,fatigue,fever"
+multiple sclerosis,45,female,High,High,fever
+multiple sclerosis,45,female,High,High,fever
+osteoarthritis,45,male,High,Normal,"difficulty breathing,fatigue,fever"
+osteoporosis,45,female,Normal,High,"cough,fatigue,fever"
+pneumocystis pneumonia (pcp),45,female,High,High,"cough,fatigue,fever"
+pneumonia,45,male,High,High,"cough,difficulty breathing,fatigue,fever"
+scoliosis,45,female,High,High,
+sickle cell anemia,45,female,Normal,Normal,fatigue
+tetanus,45,male,Normal,High,fatigue
+tetanus,45,male,Normal,High,fatigue
+hypertension,48,female,Low,High,
+hypothyroidism,48,male,Normal,High,fatigue
+hypothyroidism,48,male,Normal,High,fatigue
+allergic rhinitis,50,male,High,High,fever
+anemia,50,male,Normal,Normal,fatigue
+anxiety disorders,50,male,Normal,Normal,fatigue
+cholera,50,female,High,High,"difficulty breathing,fatigue,fever"
+cholera,50,female,High,High,"difficulty breathing,fatigue,fever"
+crohn's disease,50,male,Normal,High,"cough,fatigue,fever"
+crohn's disease,50,male,Normal,High,fatigue
+depression,50,female,Low,Low,"cough,fatigue"
+diabetes,50,male,Normal,High,cough
+endometriosis,50,male,High,Normal,fever
+hypertension,50,female,Normal,Low,cough
+hypothyroidism,50,male,Normal,High,"cough,fatigue,fever"
+kidney cancer,50,male,Low,High,cough
+kidney disease,50,male,Normal,Normal,"cough,difficulty breathing"
+pancreatitis,50,male,Low,High,cough
+rheumatoid arthritis,50,female,Low,Normal,cough
+sepsis,50,male,Normal,Normal,"cough,fatigue,fever"
+sleep apnea,50,male,High,High,"difficulty breathing,fatigue,fever"
+urinary tract infection,50,male,High,Normal,"cough,difficulty breathing,fever"
+asthma,50,female,Normal,High,"cough,difficulty breathing,fatigue,fever"
+bronchitis,50,male,High,High,"cough,difficulty breathing,fatigue,fever"
+down syndrome,50,female,High,High,fatigue
+ebola virus,50,male,Normal,Normal,"cough,difficulty breathing,fatigue,fever"
+ebola virus,50,male,Normal,Normal,"cough,difficulty breathing,fatigue,fever"
+eczema,50,female,High,High,cough
+gastroenteritis,50,female,High,Normal,"cough,difficulty breathing,fatigue,fever"
+klinefelter syndrome,50,female,Normal,Normal,fatigue
+liver cancer,50,male,High,High,"cough,difficulty breathing,fatigue"
+lyme disease,50,male,Normal,High,fever
+lyme disease,50,male,Normal,High,fever
+pancreatic cancer,50,female,High,High,fatigue
+pneumothorax,50,female,High,High,"difficulty breathing,fatigue"
+stroke,50,male,High,High,"cough,difficulty breathing,fatigue"
+ulcerative colitis,50,female,Normal,High,"cough,fatigue"
+hypertension,52,male,Normal,Low,"cough,fever"
+multiple sclerosis,52,male,Normal,Normal,"cough,fatigue"
+multiple sclerosis,52,male,Normal,Normal,"cough,fatigue"
+appendicitis,55,male,Normal,Normal,"fatigue,fever"
+bronchitis,55,male,High,High,"difficulty breathing,fatigue"
+bronchitis,55,male,High,Normal,"cough,difficulty breathing,fatigue,fever"
+common cold,55,male,Normal,Low,"difficulty breathing,fatigue,fever"
+diabetes,55,female,Normal,High,cough
+esophageal cancer,55,male,Normal,Normal,fatigue
+hiv/aids,55,female,High,High,fever
+hiv/aids,55,female,High,High,fever
+hypertension,55,female,Normal,Low,cough
+liver disease,55,male,High,Low,"cough,fatigue"
+marfan syndrome,55,male,High,High,fatigue
+migraine,55,female,Normal,Low,"cough,difficulty breathing,fatigue"
+osteoporosis,55,male,High,Normal,fatigue
+parkinson's disease,55,female,Normal,Low,fatigue
+parkinson's disease,55,female,Normal,Low,fatigue
+anxiety disorders,55,female,Normal,Low,"cough,fever"
+coronary artery disease,55,female,Normal,Normal,fatigue
+coronary artery disease,55,female,Normal,Normal,fatigue
+hemorrhoids,55,female,High,High,
+hypertension,55,male,High,Normal,"fatigue,fever"
+hypothyroidism,55,female,High,High,fatigue
+osteoarthritis,55,female,High,High,"cough,fever"
+osteoporosis,55,male,High,Low,"difficulty breathing,fatigue,fever"
+osteoporosis,55,female,Normal,Normal,"cough,fatigue"
+osteoporosis,55,female,Normal,Normal,"fatigue,fever"
+osteoporosis,55,female,Normal,Normal,"fatigue,fever"
+polycystic ovary syndrome (pcos),55,female,Normal,Normal,"cough,fever"
+systemic lupus erythematosus...,55,female,High,High,"cough,fatigue"
+typhoid fever,55,male,Normal,Low,cough
+typhoid fever,55,male,Normal,Low,cough
+influenza,56,male,High,High,"cough,difficulty breathing,fatigue,fever"
+pneumonia,57,male,Normal,High,"cough,difficulty breathing,fever"
+breast cancer,60,male,High,High,fatigue
+coronary artery disease,60,male,High,High,"cough,fever"
+coronary artery disease,60,male,High,High,"cough,fever"
+hyperthyroidism,60,male,Normal,Normal,fatigue
+measles,60,female,High,Normal,"cough,fever"
+measles,60,female,High,Normal,"cough,fever"
+osteoarthritis,60,female,Normal,Normal,"cough,difficulty breathing"
+osteomyelitis,60,male,Normal,Normal,fatigue
+osteoporosis,60,male,High,High,fever
+osteoporosis,60,male,High,High,cough
+osteoporosis,60,male,High,High,cough
+polio,60,male,Normal,Normal,"cough,fatigue,fever"
+asthma,60,female,High,High,"cough,difficulty breathing,fatigue,fever"
+chronic kidney disease,60,female,Normal,High,fatigue
+hemophilia,60,female,Normal,Normal,fatigue
+hepatitis b,60,male,Normal,Low,"cough,fatigue"
+hepatitis b,60,male,Normal,Low,"cough,fatigue"
+hypertension,60,female,High,Normal,fatigue
+hypertension,60,male,High,Normal,"fatigue,fever"
+hypertension,60,female,High,High,
+kidney cancer,60,female,High,Normal,"cough,fatigue,fever"
+kidney disease,60,female,High,High,"cough,difficulty breathing,fatigue,fever"
+osteoporosis,60,male,High,Normal,"fatigue,fever"
+pancreatitis,60,female,High,Normal,"cough,fatigue,fever"
+parkinson's disease,60,male,High,Normal,"cough,fever"
+parkinson's disease,60,male,High,Normal,"cough,fever"
+prader-willi syndrome,60,female,Normal,Normal,fatigue
+rheumatoid arthritis,60,female,High,High,fatigue
+thyroid cancer,60,female,High,High,fatigue
+tuberculosis,60,female,High,High,"cough,fatigue,fever"
+bladder cancer,65,male,Normal,Normal,fatigue
+diabetes,65,male,Normal,High,fatigue
+otitis media (ear infection),65,male,Normal,Normal,"cough,fatigue,fever"
+stroke,65,female,High,Low,"fatigue,fever"
+stroke,65,female,High,Low,"fatigue,fever"
+tourette syndrome,65,male,High,High,fatigue
+urinary tract infection (uti),65,male,High,Normal,"fatigue,fever"
+alzheimer's disease,65,male,Normal,High,cough
+alzheimer's disease,65,male,Normal,High,cough
+alzheimer's disease,65,female,High,High,fatigue
+bronchitis,65,male,High,High,"difficulty breathing,fatigue,fever"
+chronic obstructive pulmonary disease (copd),65,female,High,High,"difficulty breathing,fatigue,fever"
+chronic obstructive pulmonary disease (copd),65,female,High,High,"difficulty breathing,fatigue,fever"
+dementia,65,female,High,High,fatigue
+diabetes,65,female,Normal,High,"cough,fatigue,fever"
+diverticulitis,65,female,High,High,fatigue
+liver cancer,65,female,High,High,"cough,fatigue,fever"
+lung cancer,65,female,High,High,"cough,fatigue,fever"
+lung cancer,65,female,Normal,High,"fatigue,fever"
+mumps,65,male,Normal,High,fatigue
+mumps,65,male,Normal,High,fatigue
+osteoporosis,65,female,High,High,"cough,fatigue"
+stroke,65,female,High,High,"cough,fatigue,fever"
+alzheimer's disease,70,female,High,Normal,"fatigue,fever"
+alzheimer's disease,70,female,High,Normal,"fatigue,fever"
+cholecystitis,70,male,Normal,Normal,fatigue
+chronic obstructive pulmonary disease (copd),70,male,Normal,High,"cough,difficulty breathing,fatigue"
+chronic obstructive pulmonary disease (copd),70,male,Normal,High,"cough,difficulty breathing,fatigue"
+osteoporosis,70,male,Normal,Normal,fever
+parkinson's disease,70,male,Normal,Normal,fatigue
+prostate cancer,70,male,High,Normal,"cough,fever"
+schizophrenia,70,male,Normal,Normal,"cough,fatigue"
+gout,70,female,Normal,High,"fatigue,fever"
+migraine,70,female,Normal,Normal,fatigue
+stroke,70,male,Normal,High,cough
+stroke,70,male,Normal,High,cough
+testicular cancer,70,female,High,High,fatigue
+tonsillitis,70,female,High,High,"cough,fatigue,fever"
+williams syndrome,70,female,Normal,Normal,fatigue
+stroke,80,female,High,High,"fatigue,fever"
+stroke,80,female,High,High,"fatigue,fever"
+stroke,85,male,High,High,"fatigue,fever"
+stroke,85,male,High,High,"fatigue,fever"
+stroke,90,female,High,High,"fatigue,fever"
+stroke,90,female,High,High,"fatigue,fever"

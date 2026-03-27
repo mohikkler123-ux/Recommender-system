@@ -1,0 +1,42 @@
+disease,specialist
+drug reaction,Allergist
+allergy,Allergist
+hypertension,Cardiologist
+heart attack,Cardiologist
+psoriasis,Dermatologist
+chicken pox,Dermatologist
+acne,Dermatologist
+impetigo,Dermatologist
+fungal infection,Dermatologist
+hypothyroidism,Endocrinologist
+diabetes,Endocrinologist
+hypoglycemia,Endocrinologist
+hyperthyroidism,Endocrinologist
+gerd,Gastroenterologist
+peptic ulcer diseae,Gastroenterologist
+jaundice,Gastroenterologist
+dimorphic hemmorhoids(piles),Gastroenterologist
+gastroenteritis,Gastroenterologist
+urinary tract infection,Gynecologist
+chronic cholestasis,Hepatologist
+hepatitis a,Hepatologist
+hepatitis b,hepatologist
+hepatitis c,Hepatologist
+hepatitis e,Hepatologist
+hepatitis d,Hepatologist
+alcoholic hepatitis,Hepatologist
+malaria,Internal Medcine
+dengue,Internal Medcine
+migraine,Neurologist
+cervical spondylosis,Neurologist
+paralysis (brain hemorrhage),Neurologist
+aids,Osteopathic
+(vertigo) paroymsal  positional vertigo,Otolaryngologist
+common cold,Otolaryngologist
+typhoid,Pediatrician
+varicose veins,Phlebologist
+bronchial asthma,Pulmonologist
+pneumonia,Pulmonologist
+osteoarthristis,Rheumatologists
+arthritis,Rheumatologists
+tuberculosis,Tuberculosis

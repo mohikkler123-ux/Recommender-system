@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Healthcare Recommender — Architecture Diagrams</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+  body { font-family: sans-serif; background:#f1f5f9; padding:30px; color:#111; }
+  h1 { font-size:22px; text-align:center; margin-bottom:6px; }
+  .subtitle { text-align:center; color:#555; margin-bottom:36px; font-size:14px; }
+  .diagram-card {
+    background:white; border-radius:10px; padding:28px 32px;
+    margin-bottom:36px; box-shadow:0 2px 12px rgba(0,0,0,0.1);
+  }
+  .diagram-card h2 { font-size:17px; margin-bottom:4px; color:#1e40af; }
+  .diagram-card p  { font-size:13px; color:#555; margin-bottom:18px; }
+  .mermaid { overflow-x:auto; }
+</style>
+</head>
+<body>
+<h1>Healthcare Recommender System — Architecture Diagrams</h1>
+<div class="subtitle">All 4 system diagrams rendered from Mermaid source</div>
+
+<!-- DIAGRAM 1 -->
+<div class="diagram-card">
+  <h2>Figure 1 — System Architecture</h2>
+  <p>End-to-end pipeline from user input through scoring and ranking to the web interface output.</p>
+  <div class="mermaid">
+flowchart TD
+    A([👤 Patient / User]) --> B[Web UI\nindex.html]
+    B --> C{Input Form}
+    C --> |Age, Gender,\nSymptoms, Free-text| D[Flask API\napp.py]
+    D --> E[preprocess.py\nInput Cleaning]
+    E --> F[utils.py\nnormalize_symptom]
+    F --> G[recommender.py\nCondition Scoring]
+    G --> H[(mappings.py\nCONDITION_CLUSTERS\nTEST_MAPPING\nSPECIALIST_MAPPING\nNEXT_STEP_MAPPING)]
+    G --> I[Scoring Engine\nSymptom Match F1\n+ Severity Boost\n+ Profile Boost]
+    I --> J[ranker.py\nRank Conditions\nAggregate Tests\nAggregate Specialists]
+    J --> K[JSON Response\ntests · specialists\nnext_step · explanation\ntop_condition]
+    K --> L[Web UI Output\nResults Page]
+    L --> M([✅ Recommendations\nDisplayed to User])
+    style A fill:#4CAF50,color:#fff
+    style M fill:#4CAF50,color:#fff
+    style H fill:#FF9800,color:#fff
+    style D fill:#2196F3,color:#fff
+    style G fill:#9C27B0,color:#fff
+    style J fill:#9C27B0,color:#fff
+  </div>
+</div>
+
+<!-- DIAGRAM 2 -->
+<div class="diagram-card">
+  <h2>Figure 2 — Dataset Pipeline</h2>
+  <p>From raw Kaggle datasets through preprocessing to the curated condition mapping layer used by the recommender.</p>
+  <div class="mermaid">
+flowchart LR
+    subgraph RAW ["📂 Raw Data"]
+        A1[dataset_a_raw.csv\nSymptom–Disease]
+        A2[dataset_b_raw.csv\nPatient Profiles]
+        A3[dataset_c_raw.csv\nDoctor–Disease]
+        A4[symptom_weights.csv]
+    end
+    subgraph PROC ["⚙️ preprocess.py"]
+        B1[Normalize columns]
+        B2[Standardize symptoms\nvia SYMPTOM_ALIASES]
+        B3[Map specialists\nto standard names]
+        B4[Build symptom\nvocabulary]
+    end
+    subgraph OUT ["📂 Processed Data"]
+        C1[dataset_a_processed.csv]
+        C2[dataset_b_processed.csv]
+        C3[disease_symptom_combined.csv]
+        C4[specialist_map.csv]
+        C5[symptom_vocabulary.csv]
+    end
+    subgraph CUR ["🗂️ Curated Layer"]
+        D1[CONDITION_CLUSTERS\n10 condition groups]
+        D2[TEST_MAPPING]
+        D3[SPECIALIST_MAPPING]
+        D4[NEXT_STEP_MAPPING]
+    end
+    RAW --> PROC --> OUT --> CUR --> E[Recommender Engine]
+  </div>
+</div>
+
+<!-- DIAGRAM 3 -->
+<div class="diagram-card">
+  <h2>Figure 3 — Recommendation Logic Flowchart</h2>
+  <p>Step-by-step decision process from symptom input to final ranked recommendation output.</p>
+  <div class="mermaid">
+flowchart TD
+    A([Start: User submits form]) --> B[Parse Input\nage · gender · symptoms]
+    B --> C[clean_symptom_list\nLowercase · strip · deduplicate]
+    C --> D[normalize_symptom\nMap aliases to canonical names]
+    D --> E[parse_age_group\npediatric / young_adult\nmiddle_aged / senior]
+    E --> F{Any symptoms\nafter cleaning?}
+    F -- No --> G([Return: Please enter symptoms])
+    F -- Yes --> H[For each CONDITION_CLUSTER]
+    H --> I[Compute symptom_match_score\nF1 of user ∩ cluster symptoms]
+    I --> J{score == 0?}
+    J -- Yes --> K[Skip cluster]
+    J -- No --> L[Add severity_boost\nhigh=0.10 · medium=0.05]
+    L --> M[Add profile_boost\nAge × condition micro-boost]
+    M --> N[final_score = sym + sev + prof]
+    N --> H
+    K --> H
+    H --> P[Sort results by score descending]
+    P --> Q[ranker.py: Take top-3 conditions]
+    Q --> R[Aggregate tests\nInverse-rank weighted dedup]
+    R --> S[Aggregate specialists]
+    S --> T[Build explanation string]
+    T --> U([Return: tests · specialists\nnext_step · explanation])
+    style A fill:#4CAF50,color:#fff
+    style G fill:#f44336,color:#fff
+    style U fill:#4CAF50,color:#fff
+  </div>
+</div>
+
+<!-- DIAGRAM 4 -->
+<div class="diagram-card">
+  <h2>Figure 4 — Evaluation Pipeline</h2>
+  <p>From synthetic patient cases through the recommender to metric calculation and final results.</p>
+  <div class="mermaid">
+flowchart TD
+    A[generate_eval_data.py] --> B[synthetic_cases.csv\n200 synthetic patient cases\nwith ground-truth tests]
+    B --> C[evaluator.py\nrun_evaluation k=3]
+    C --> D[For each case:\ngenerate_recommendations\nrank_recommendations]
+    D --> E[Top-K recommended tests\nvs ground_truth_tests]
+    E --> F1[precision_at_k\nhits / K]
+    E --> F2[recall_at_k\nhits / relevant]
+    E --> F3[f1_at_k\nharmonic mean]
+    E --> F4[average_precision\nposition-weighted]
+    F1 --> G[Aggregate across 200 cases]
+    F2 --> G
+    F3 --> G
+    F4 --> G
+    G --> H["📊 Results\nPrecision@3 : 0.5917\nRecall@3    : 0.3338\nF1@3        : 0.4261\nMAP         : 0.5235\nCases       : 200"]
+    H --> I[evaluation_results.json]
+    style H fill:#1565C0,color:#fff
+  </div>
+</div>
+
+<script>mermaid.initialize({ startOnLoad: true, theme: 'default', flowchart: { useMaxWidth: true } });</script>
+</body>
+</html>

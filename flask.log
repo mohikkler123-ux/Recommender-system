@@ -1,0 +1,27 @@
+ * Serving Flask app 'backend.app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5001
+ * Running on http://192.168.1.101:5001
+Press CTRL+C to quit
+127.0.0.1 - - [26/Mar/2026 17:47:02] "HEAD / HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 17:47:28] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 17:47:29] "GET /static/style.css HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 17:47:29] "GET /static/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 17:47:29] "GET /favicon.ico HTTP/1.1" 204 -
+127.0.0.1 - - [26/Mar/2026 17:48:04] "POST /recommend HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 21:44:36] "POST /recommend HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 21:55:25] "POST /recommend HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 21:57:47] "POST /recommend HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 21:59:15] "POST /recommend HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 22:01:31] "POST /recommend HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 22:02:01] "POST /recommend HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 22:02:02] "POST /recommend HTTP/1.1" 200 -
+127.0.0.1 - - [26/Mar/2026 22:02:03] "POST /recommend HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 21:43:15] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 21:43:15] "GET /static/style.css HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 21:43:15] "GET /static/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 21:43:15] "GET /favicon.ico HTTP/1.1" 204 -
+127.0.0.1 - - [27/Mar/2026 21:46:24] "POST /recommend HTTP/1.1" 200 -
+127.0.0.1 - - [27/Mar/2026 21:46:54] "POST /recommend HTTP/1.1" 200 -

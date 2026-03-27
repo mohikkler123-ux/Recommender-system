@@ -1,0 +1,25 @@
+# Core data processing
+pandas==2.2.2
+numpy==1.26.4
+scikit-learn==1.4.2
+
+# Web framework
+flask==3.0.3
+flask-cors==4.0.0
+
+# Text / NLP (lightweight)
+nltk==3.8.1
+fuzzywuzzy==0.18.0
+python-Levenshtein==0.25.1
+
+# Utilities
+python-dotenv==1.0.1
+openpyxl==3.1.2
+
+# Evaluation / metrics
+scipy==1.13.0
+
+# Dev helpers
+jupyter==1.0.0
+notebook==7.1.3
+ipykernel==6.29.4
